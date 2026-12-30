@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-[#090d16] dark:text-slate-100 font-sans antialiased overflow-x-hidden transition-colors duration-200;
+  }
+}
+
+/* Glassmorphism & UI Effects for Light & Dark Themes */
+.glass-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.dark .glass-panel {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4), 0 2px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.glass-panel-hover {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-panel-hover:hover {
+  background: #ffffff;
+  border-color: #a5b4fc;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -8px rgba(99, 102, 241, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+}
+
+.dark .glass-panel-hover:hover {
+  background: #1e293b;
+  border-color: #6366f1;
+  box-shadow: 0 16px 32px -8px rgba(99, 102, 241, 0.25), 0 4px 12px -2px rgba(0, 0, 0, 0.2);
+}
+
+.glass-card-active {
+  background: #ffffff;
+  border-color: #6366f1;
+  box-shadow: 0 0 24px -2px rgba(99, 102, 241, 0.2);
+}
+
+.dark .glass-card-active {
+  background: #1e1b4b;
+  border-color: #818cf8;
+  box-shadow: 0 0 24px -2px rgba(99, 102, 241, 0.4);
+}
+
+/* 3D Flashcard flip */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Custom Scrollbar for Light & Dark */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #090d16;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Animated gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #4f46e5 0%, #9333ea 50%, #0284c7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.dark .gradient-text {
+  background: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 12s linear infinite;
+}
+
+/* Unlocked Custom Perks & Themes */
+[data-theme="cyberpunk"] {
+  --color-brand-primary: #ec4899;
+  --color-brand-secondary: #06b6d4;
+  accent-color: #ec4899;
+}
+[data-theme="cyberpunk"] body {
+  background-color: #0d0614 !important;
+}
+
+[data-theme="solar"] {
+  --color-brand-primary: #f59e0b;
+  --color-brand-secondary: #ef4444;
+  accent-color: #f59e0b;
+}
+[data-theme="solar"] body {
+  background-color: #120b06 !important;
+}
+
+[data-theme="emerald"] {
+  --color-brand-primary: #10b981;
+  --color-brand-secondary: #06b6d4;
+  accent-color: #10b981;
+}
+[data-theme="emerald"] body {
+  background-color: #04140d !important;
+}
+
+[data-theme="midnight"] body {
+  background-color: #02040a !important;
+}
+
